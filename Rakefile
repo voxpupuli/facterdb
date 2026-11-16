@@ -173,7 +173,7 @@ task :database do
   # Process the facts and create a hash of all the OS and facter combinations
   factsets.each do |facts|
     fv = facts[:facterversion].split('.')[0..1].join('.')
-    arch = normalize_arch(facts[:hardwaremodel]) || 'Missing Value'
+    arch = normalize_arch(facts.dig(:os, 'hardware')) || 'Missing Value'
     label = factset_to_os_label(facts)
     os_facter_matrix[label] ||= {}
     os_facter_matrix[label][fv] ||= 0
