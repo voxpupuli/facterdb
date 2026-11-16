@@ -78,7 +78,7 @@ foreach ($pupAgentVer in $puppetAgentVersions) {
 
   # Run facter
   $facterBin = "C:\Program Files\Puppet Labs\Puppet\bin\facter.bat"
-  $facterVer = (&$facterBin facterversion).Substring(0,3)
+  $facterVer = ((&$facterBin facterversion) -split '\.')[0..1] -join '.'
 
   $Os = (&$facterBin operatingsystem).ToLower()
   $Osmaj = (&$facterBin operatingsystemmajrelease).ToLower()
