@@ -39,6 +39,16 @@ RSpec::Matchers.define :have_facter_version do |expected_facter_version, filepat
   end
 end
 
+# those factsets were generated without the storage facts and need to be regenerated
+KNOWN_INCOMPLETE_FACTSETS = %w[
+  4.2/amazon-2-x86_64.facts 4.3/amazon-2-x86_64.facts 4.4/amazon-2-x86_64.facts
+  4.6/amazon-2-x86_64.facts 4.7/amazon-2-x86_64.facts 4.8/amazon-2-x86_64.facts
+  4.9/amazon-2-x86_64.facts 4.10/amazon-2-x86_64.facts 4.2/oraclelinux-9-x86_64.facts
+  5.1/opensuse-16-x86_64.facts
+].freeze
+
+CORE_FACTS = %w[kernel kernelrelease kernelversion kernelmajversion path timezone virtual].freeze
+
 describe 'Default Facts' do
   before do
     ENV['FACTERDB_SKIP_DEFAULTDB'] = nil
@@ -140,6 +150,29 @@ describe 'Default Facts' do
         expect(content['os']['release']['major']).to not_be_nil.and not_be_empty
         expect(content['os']['name']).to not_be_nil.and not_be_empty
         expect(content['os']['hardware']).to not_be_nil.and not_be_empty
+      end
+
+      it 'contains the core facts' do
+        CORE_FACTS.each do |fact|
+          expect(content[fact]).to not_be_nil.and not_be_empty
+        end
+        expect(content['os']['family']).to not_be_nil.and not_be_empty
+        expect(content['os']['release']['full']).to not_be_nil.and not_be_empty
+        expect(content['os']['architecture']).to not_be_nil.and not_be_empty
+        expect(content['networking']['interfaces']).to not_be_nil.and not_be_empty
+        expect(content['processors']['count']).to not_be_nil
+        expect(content['ruby']['version']).to not_be_nil.and not_be_empty
+        expect(content['system_uptime']).to not_be_nil.and not_be_empty
+        expect(content['memory']['system']).to not_be_nil.and not_be_empty unless content['kernel'] == 'OpenBSD'
+      end
+
+      it 'contains the storage facts on Linux',
+         skip: KNOWN_INCOMPLETE_FACTSETS.include?(relative_path.delete_prefix('facts/')) && 'known incomplete factset' do
+        if content['kernel'] == 'Linux'
+          expect(content['mountpoints']).to not_be_nil.and not_be_empty
+          expect(content['disks']).to not_be_nil.and not_be_empty
+          expect(content['filesystems']).to not_be_nil.and not_be_empty
+        end
       end
 
       it 'does not contain a legacy hostname, domain and fqdn fact' do
