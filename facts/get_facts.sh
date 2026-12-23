@@ -60,7 +60,7 @@ elif test -f '/etc/gentoo-release'; then
   osfamily='Gentoo'
 elif test -f '/etc/os-release' && grep -q 'Amazon' '/etc/os-release'; then
   osfamily='RedHat'
-  if grep -q 'VERSION="2023"' '/etc/os-release'; then
+  if grep -qE 'VERSION="(2023|2027)"' '/etc/os-release'; then
     operatingsystemmajrelease='9'
   else
     operatingsystemmajrelease='7'
@@ -81,7 +81,9 @@ case "${osfamily}" in
     dnf -y groupinstall 'Development Tools'
   elif [[ $ID == amzn ]]; then
     distcode=el
-    dnf -y install ruby ruby-devel wget make gcc net-tools augeas
+    dnf -y install wget make gcc net-tools augeas
+    # Amazon Linux 2027 only has versioned ruby packages
+    dnf -y install ruby ruby-devel || dnf -y install ruby3.4 ruby3.4-devel
   else
     distcode=el
   fi
