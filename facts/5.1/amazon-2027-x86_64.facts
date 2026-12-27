@@ -1,0 +1,603 @@
+{
+  "aio_agent_version": "8.23.1",
+  "augeas": {
+    "version": "1.14.1"
+  },
+  "disks": {
+    "nvme0n1": {
+      "model": "Amazon Elastic Block Store",
+      "serial": "vol0123456789abcdef0",
+      "size": "8.00 GiB",
+      "size_bytes": 8589934592,
+      "type": "ssd",
+      "wwn": "nvme.1d0f-766f6c3031323334353637383961626364656630-416d617a6f6e20456c617374696320426c6f636b2053746f7265-00000001"
+    }
+  },
+  "dmi": {
+    "bios": {
+      "release_date": "10/16/2017",
+      "vendor": "Amazon EC2",
+      "version": "1.0"
+    },
+    "board": {
+      "asset_tag": "i-0123456789abcdef0",
+      "manufacturer": "Amazon EC2"
+    },
+    "chassis": {
+      "asset_tag": "Amazon EC2",
+      "type": "Other"
+    },
+    "manufacturer": "Amazon EC2",
+    "product": {
+      "name": "t3.small",
+      "serial_number": "ec200000-0000-0000-0000-000000000000",
+      "uuid": "ec200000-0000-0000-0000-000000000000"
+    }
+  },
+  "facterversion": "5.1.0",
+  "filesystems": "vfat,xfs,zonefs",
+  "fips_enabled": false,
+  "hypervisors": {
+    "kvm": {
+      "amazon": true
+    }
+  },
+  "identity": {
+    "gid": 0,
+    "group": "root",
+    "privileged": true,
+    "uid": 0,
+    "user": "root"
+  },
+  "is_virtual": true,
+  "kernel": "Linux",
+  "kernelmajversion": "7.3",
+  "kernelrelease": "7.3.5-22.177.amzn2027.x86_64",
+  "kernelversion": "7.3.5",
+  "load_averages": {
+    "15m": 0.12,
+    "1m": 0.39,
+    "5m": 0.16
+  },
+  "memory": {
+    "system": {
+      "available": "1.44 GiB",
+      "available_bytes": 1546866688,
+      "capacity": "22.65%",
+      "total": "1.86 GiB",
+      "total_bytes": 1999826944,
+      "used": "431.98 MiB",
+      "used_bytes": 452960256
+    }
+  },
+  "mountpoints": {
+    "/": {
+      "available": "6.67 GiB",
+      "available_bytes": 7157055488,
+      "capacity": "15.89%",
+      "device": "/dev/nvme0n1p1",
+      "filesystem": "xfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "noatime",
+        "inode64",
+        "logbufs=8",
+        "logbsize=32k",
+        "sunit=1024",
+        "swidth=1024",
+        "noquota"
+      ],
+      "size": "7.92 GiB",
+      "size_bytes": 8509173760,
+      "used": "1.26 GiB",
+      "used_bytes": 1352118272
+    },
+    "/boot/efi": {
+      "available": "8.57 MiB",
+      "available_bytes": 8982528,
+      "capacity": "13.98%",
+      "device": "/dev/nvme0n1p128",
+      "filesystem": "vfat",
+      "options": [
+        "rw",
+        "noatime",
+        "fmask=0077",
+        "dmask=0077",
+        "codepage=437",
+        "iocharset=ascii",
+        "shortname=winnt",
+        "errors=remount-ro"
+      ],
+      "size": "9.96 MiB",
+      "size_bytes": 10442752,
+      "used": "1.39 MiB",
+      "used_bytes": 1460224
+    },
+    "/dev": {
+      "available": "4.00 MiB",
+      "available_bytes": 4194304,
+      "capacity": "0%",
+      "device": "devtmpfs",
+      "filesystem": "devtmpfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "size=4096k",
+        "nr_inodes=233770",
+        "mode=755"
+      ],
+      "size": "4.00 MiB",
+      "size_bytes": 4194304,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/dev/hugepages": {
+      "available": "0 bytes",
+      "available_bytes": 0,
+      "capacity": "100%",
+      "device": "hugetlbfs",
+      "filesystem": "hugetlbfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "relatime",
+        "pagesize=2M"
+      ],
+      "size": "0 bytes",
+      "size_bytes": 0,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/dev/mqueue": {
+      "available": "0 bytes",
+      "available_bytes": 0,
+      "capacity": "100%",
+      "device": "mqueue",
+      "filesystem": "mqueue",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "relatime"
+      ],
+      "size": "0 bytes",
+      "size_bytes": 0,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/dev/pts": {
+      "available": "0 bytes",
+      "available_bytes": 0,
+      "capacity": "100%",
+      "device": "devpts",
+      "filesystem": "devpts",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "noexec",
+        "relatime",
+        "gid=5",
+        "mode=600",
+        "ptmxmode=000"
+      ],
+      "size": "0 bytes",
+      "size_bytes": 0,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/dev/shm": {
+      "available": "953.59 MiB",
+      "available_bytes": 999911424,
+      "capacity": "0%",
+      "device": "tmpfs",
+      "filesystem": "tmpfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "nodev"
+      ],
+      "size": "953.59 MiB",
+      "size_bytes": 999911424,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/run": {
+      "available": "381.01 MiB",
+      "available_bytes": 399519744,
+      "capacity": "0.11%",
+      "device": "tmpfs",
+      "filesystem": "tmpfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "size=390592k",
+        "nr_inodes=819200",
+        "mode=755"
+      ],
+      "size": "381.44 MiB",
+      "size_bytes": 399966208,
+      "used": "436.00 KiB",
+      "used_bytes": 446464
+    },
+    "/run/credentials/getty@tty1.service": {
+      "available": "1.00 MiB",
+      "available_bytes": 1048576,
+      "capacity": "0%",
+      "device": "none",
+      "filesystem": "tmpfs",
+      "options": [
+        "ro",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "relatime",
+        "nosymfollow",
+        "size=1024k",
+        "nr_inodes=1024",
+        "mode=700",
+        "noswap"
+      ],
+      "size": "1.00 MiB",
+      "size_bytes": 1048576,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/run/credentials/serial-getty@ttyS0.service": {
+      "available": "1.00 MiB",
+      "available_bytes": 1048576,
+      "capacity": "0%",
+      "device": "none",
+      "filesystem": "tmpfs",
+      "options": [
+        "ro",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "relatime",
+        "nosymfollow",
+        "size=1024k",
+        "nr_inodes=1024",
+        "mode=700",
+        "noswap"
+      ],
+      "size": "1.00 MiB",
+      "size_bytes": 1048576,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/run/credentials/systemd-journald.service": {
+      "available": "1.00 MiB",
+      "available_bytes": 1048576,
+      "capacity": "0%",
+      "device": "none",
+      "filesystem": "tmpfs",
+      "options": [
+        "ro",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "relatime",
+        "nosymfollow",
+        "size=1024k",
+        "nr_inodes=1024",
+        "mode=700",
+        "noswap"
+      ],
+      "size": "1.00 MiB",
+      "size_bytes": 1048576,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/run/credentials/systemd-networkd.service": {
+      "available": "1.00 MiB",
+      "available_bytes": 1048576,
+      "capacity": "0%",
+      "device": "none",
+      "filesystem": "tmpfs",
+      "options": [
+        "ro",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "relatime",
+        "nosymfollow",
+        "size=1024k",
+        "nr_inodes=1024",
+        "mode=700",
+        "noswap"
+      ],
+      "size": "1.00 MiB",
+      "size_bytes": 1048576,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/run/credentials/systemd-resolved.service": {
+      "available": "1.00 MiB",
+      "available_bytes": 1048576,
+      "capacity": "0%",
+      "device": "none",
+      "filesystem": "tmpfs",
+      "options": [
+        "ro",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "relatime",
+        "nosymfollow",
+        "size=1024k",
+        "nr_inodes=1024",
+        "mode=700",
+        "noswap"
+      ],
+      "size": "1.00 MiB",
+      "size_bytes": 1048576,
+      "used": "0 bytes",
+      "used_bytes": 0
+    },
+    "/run/user/1000": {
+      "available": "190.71 MiB",
+      "available_bytes": 199974912,
+      "capacity": "0.00%",
+      "device": "tmpfs",
+      "filesystem": "tmpfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "relatime",
+        "size=195292k",
+        "nr_inodes=48823",
+        "mode=700",
+        "uid=1000",
+        "gid=1000"
+      ],
+      "size": "190.71 MiB",
+      "size_bytes": 199979008,
+      "used": "4.00 KiB",
+      "used_bytes": 4096
+    },
+    "/tmp": {
+      "available": "953.57 MiB",
+      "available_bytes": 999890944,
+      "capacity": "0.00%",
+      "device": "tmpfs",
+      "filesystem": "tmpfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "nosuid",
+        "nodev",
+        "size=976480k",
+        "nr_inodes=1048576"
+      ],
+      "size": "953.59 MiB",
+      "size_bytes": 999915520,
+      "used": "24.00 KiB",
+      "used_bytes": 24576
+    },
+    "/var/tmp": {
+      "available": "6.67 GiB",
+      "available_bytes": 7157055488,
+      "capacity": "15.89%",
+      "device": "/dev/nvme0n1p1",
+      "filesystem": "xfs",
+      "options": [
+        "rw",
+        "seclabel",
+        "noexec",
+        "relatime",
+        "inode64",
+        "logbufs=8",
+        "logbsize=32k",
+        "sunit=1024",
+        "swidth=1024",
+        "noquota"
+      ],
+      "size": "7.92 GiB",
+      "size_bytes": 8509173760,
+      "used": "1.26 GiB",
+      "used_bytes": 1352118272
+    }
+  },
+  "networking": {
+    "domain": "example.com",
+    "fqdn": "foo.example.com",
+    "hostname": "foo",
+    "interfaces": {
+      "ens5": {
+        "bindings": [
+          {
+            "address": "10.0.2.15",
+            "netmask": "255.255.255.0",
+            "network": "10.0.2.0"
+          }
+        ],
+        "bindings6": [
+          {
+            "address": "fe80::a00:27ff:fe00:1",
+            "netmask": "ffff:ffff:ffff:ffff::",
+            "network": "fe80::",
+            "scope6": "link",
+            "flags": [
+              "permanent"
+            ]
+          }
+        ],
+        "ip": "10.0.2.15",
+        "ip6": "fe80::a00:27ff:fe00:1",
+        "mac": "08:00:27:00:00:01",
+        "mtu": 9001,
+        "netmask": "255.255.255.0",
+        "netmask6": "ffff:ffff:ffff:ffff::",
+        "network": "10.0.2.0",
+        "network6": "fe80::",
+        "operational_state": "up",
+        "physical": true,
+        "scope6": "link"
+      },
+      "lo": {
+        "bindings": [
+          {
+            "address": "127.0.0.1",
+            "netmask": "255.0.0.0",
+            "network": "127.0.0.0"
+          }
+        ],
+        "bindings6": [
+          {
+            "address": "::1",
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+            "network": "::1",
+            "scope6": "host",
+            "flags": [
+              "permanent"
+            ]
+          }
+        ],
+        "ip": "127.0.0.1",
+        "ip6": "::1",
+        "mtu": 65536,
+        "netmask": "255.0.0.0",
+        "netmask6": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+        "network": "127.0.0.0",
+        "network6": "::1",
+        "operational_state": "unknown",
+        "physical": false,
+        "scope6": "host"
+      }
+    },
+    "ip": "10.0.2.15",
+    "ip6": "fe80::a00:27ff:fe00:1",
+    "mac": "08:00:27:00:00:01",
+    "mtu": 9001,
+    "netmask": "255.255.255.0",
+    "netmask6": "ffff:ffff:ffff:ffff::",
+    "network": "10.0.2.0",
+    "network6": "fe80::",
+    "primary": "ens5",
+    "scope6": "link"
+  },
+  "os": {
+    "architecture": "x86_64",
+    "distro": {
+      "codename": "Amazon Linux",
+      "description": "Amazon Linux release 2027.0.20261218 (Amazon Linux)",
+      "id": "Amazon",
+      "release": {
+        "full": "2027.0",
+        "major": "2027",
+        "minor": "0"
+      }
+    },
+    "family": "RedHat",
+    "hardware": "x86_64",
+    "name": "Amazon",
+    "release": {
+      "full": "2027.0",
+      "major": "2027",
+      "minor": "0"
+    },
+    "selinux": {
+      "config_mode": "enforcing",
+      "config_policy": "targeted",
+      "current_mode": "enforcing",
+      "enabled": true,
+      "enforced": true,
+      "policy_version": "35"
+    }
+  },
+  "partitions": {
+    "/dev/nvme0n1p1": {
+      "filesystem": "xfs",
+      "label": "/",
+      "mount": "/",
+      "partlabel": "Linux",
+      "parttype": "0fc63daf-8483-4772-8e79-3d69d8477de4",
+      "partuuid": "4e399525-6f83-4034-9e41-cc4ed85d127a",
+      "size": "7.99 GiB",
+      "size_bytes": 8576286208,
+      "uuid": "4ad5f386-312c-4734-abb2-9d826cc41bea"
+    },
+    "/dev/nvme0n1p127": {
+      "partlabel": "BIOS Boot Partition",
+      "parttype": "21686148-6449-6e6f-744e-656564454649",
+      "partuuid": "26db2697-a404-464e-9a61-4b045b035cf4",
+      "size": "2.00 MiB",
+      "size_bytes": 2097152
+    },
+    "/dev/nvme0n1p128": {
+      "filesystem": "vfat",
+      "mount": "/boot/efi",
+      "partlabel": "EFI System Partition",
+      "parttype": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+      "partuuid": "459a01ac-ead1-4529-91be-11a33d5ae99f",
+      "size": "10.00 MiB",
+      "size_bytes": 10485760,
+      "uuid": "ECF7-E4CE"
+    }
+  },
+  "path": "/opt/puppetlabs/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/var/lib/snapd/snap/bin",
+  "processors": {
+    "cores": 1,
+    "count": 2,
+    "extensions": [
+      "unknown"
+    ],
+    "isa": "unknown",
+    "models": [
+      "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+      "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz"
+    ],
+    "physicalcount": 1,
+    "speed": "2.50 GHz",
+    "threads": 2
+  },
+  "puppetversion": "8.23.1",
+  "ruby": {
+    "platform": "x86_64-linux",
+    "sitedir": "/opt/puppetlabs/puppet/lib/ruby/site_ruby/3.2.0",
+    "version": "3.2.9"
+  },
+  "ssh": {
+    "ecdsa": {
+      "fingerprints": {
+        "sha1": "SSHFP 3 1 dabe19d52eeaed760b81a7872b905f04207136ee",
+        "sha256": "SSHFP 3 2 23fad6c1b586a3c45d494b4d1ecc0d02ffa7d6c582fc3d404d02d5de7dfaa1a0"
+      },
+      "key": "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNjN2kMPsmQ2DVvyOkeB2RQ7Mh+hlUNznJOHP2yvJzEHtl2O8C8MBSfjIdYjIuzHaU2V+vWkeeI0GLsIOZGd9Yk=",
+      "type": "ecdsa-sha2-nistp256"
+    },
+    "ed25519": {
+      "fingerprints": {
+        "sha1": "SSHFP 4 1 8df3ca816c0deccf19e1309a513640a9bf91a827",
+        "sha256": "SSHFP 4 2 f71ac055982ab16cc48fdd156854b53f96b5544dda9d0418a260085d74692527"
+      },
+      "key": "AAAAC3NzaC1lZDI1NTE5AAAAIKrDm+NzJ11Uhz9tFBphAIIEcmfJOzB0BUC6ayNBOz/m",
+      "type": "ssh-ed25519"
+    }
+  },
+  "system_uptime": {
+    "days": 0,
+    "hours": 0,
+    "seconds": 666,
+    "uptime": "0:11 hours"
+  },
+  "timezone": "UTC",
+  "virtual": "kvm"
+}
